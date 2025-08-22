@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniHub - University Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f7fa;
+      background:url('https://warroom.armywarcollege.edu/wp-content/uploads/21-097-5514.jpg')center center / cover no-repeat;
+      color: #333;
+   
+    }
+    header {
+      background: #4a148c;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      color: #4a148c;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+    footer {
+      background: #333;
+      color: #ccc;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+    /* Profile Menu */
+.profile-menu {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+}
+.profile-icon {
+  background: #ffca28;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+}
+.profile-icon:hover {
+  background: #ffa000;
+  color: white;
+}
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  margin-top: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  overflow: hidden;
+  min-width: 150px;
+}
+.dropdown a {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.dropdown a:hover {
+  background: #f4f4f9;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UniHub</h1>
+    <p>Connecting Students & Faculty – Notes, Events, and Updates in One Place</p>
+      <div class="profile-menu">
+    <div class="profile-icon" onclick="toggleMenu()">👤</div>
+    <div class="dropdown" id="dropdownMenu">
+      <a href="profile.html">Profile</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="progress.html">Progress</a>
+    </div>
+  </div>
+  </header>
+  <div class="container">
+    <div class="card" onclick="redirectTo('notes.html')">
+      <h3>📚 Faculty Notes</h3>
+      <p>Upload & access academic notes by subject and year.</p>
+    </div>
+    <div class="card" onclick="redirectTo('events.html')">
+      <h3>🎉 Event Announcements</h3>
+      <p>Stay updated on campus events and RSVP easily.</p>
+    </div>
+    <div class="card" onclick="redirectTo('departments.html')">
+      <h3>🏫 Department Updates</h3>
+      <p>Get the latest department-wise news and notifications.</p>
+    </div>
+    <div class="card" onclick="redirectTo('search.html')">
+      <h3>🔍 Search & Filter</h3>
+      <p>Quickly find notes, events, or announcements.</p>
+    </div>
+    <div class="card" onclick="redirectTo('login.html')">
+      <h3>🔐 Secure Login</h3>
+      <p>Student and Faculty login with role-based access.</p>
+    </div>
+    <div class="card" onclick="redirectTo('mobile.html')">
+      <h3>📱 Responsive Design</h3>
+      <p>Access UniHub anywhere with a mobile-friendly interface.</p>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2025 UniHub | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function redirectTo(page) {
+      window.location.href = page;
+    }
+    function toggleMenu() {
+  const menu = document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+// Close dropdown if clicked outside
+window.onclick = function(event) {
+  if (!event.target.matches('.profile-icon')) {
+    const menu = document.getElementById("dropdownMenu");
+    if (menu.style.display === "block") {
+      menu.style.display = "none";
+    }
+  }
+}
+</script>
+
+</body>
+</html>
